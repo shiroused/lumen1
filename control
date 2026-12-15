@@ -1,0 +1,9 @@
+Package: com.burmaldayac.lumen
+Name: Lumen
+Version: 1.1.0
+Architecture: iphoneos-arm
+Description: Neon eye-candy, gestures, telemetry and fun tricks for iOS 15 (rootless)
+Maintainer: Burmaldayac Zayac
+Author: Burmaldayac Zayac
+Section: Tweaks
+Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
