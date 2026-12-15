@@ -27,6 +27,20 @@ jobs:
           git clone --depth=1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
 
+      - name: Fix Prefs Makefile (no private Preferences framework in SDK)
+        run: |
+          python3 - <<'PY'
+          import re
+          p = "Prefs/Makefile"
+          s = open(p, encoding="utf-8").read()
+          s = re.sub(r"(?m)^LumenPrefs_PRIVATE_FRAMEWORKS\s*=.*\n", "", s)
+          if "-undefined dynamic_lookup" not in s:
+              s = s.replace("LumenPrefs_FRAMEWORKS = UIKit QuartzCore\n",
+                            "LumenPrefs_FRAMEWORKS = UIKit QuartzCore\nLumenPrefs_LDFLAGS = -undefined dynamic_lookup\n")
+          open(p, "w", encoding="utf-8", newline="\n").write(s)
+          print(s)
+          PY
+
       - name: Build package
         run: make package FINALPACKAGE=1
 
